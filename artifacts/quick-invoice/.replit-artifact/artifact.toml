@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "QuickInvoice"
+version = "1.0.0"
+id = "artifacts/quick-invoice"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25912
+
+[services.development]
+run = "pnpm --filter @workspace/quick-invoice run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/quick-invoice", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/quick-invoice/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25912"
+BASE_PATH = "/"
